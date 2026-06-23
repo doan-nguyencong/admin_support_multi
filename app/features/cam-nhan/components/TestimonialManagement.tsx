@@ -203,7 +203,7 @@ export function TestimonialManagement() {
     const result = isEdit
       ? await updateTestimonial((modal as Testimonial).id, data)
       : await createTestimonial(data);
-    if (isOk(result)) { setModal(null); fetchItems(); }
+    if (result.isSuccess) { setModal(null); fetchItems(); }
     else alert("Lưu thất bại.");
   };
 

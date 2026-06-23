@@ -132,7 +132,7 @@ export function FaqManagement() {
     const result = isEdit
       ? await updateFaq((modal as Faq).id, data)
       : await createFaq(data);
-    if (isOk(result)) { setModal(null); fetchItems(); }
+    if (result.isSuccess) { setModal(null); fetchItems(); }
     else alert("Lưu thất bại.");
   };
 

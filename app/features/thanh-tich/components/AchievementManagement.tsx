@@ -181,7 +181,7 @@ export function AchievementManagement() {
     const result = isEdit
       ? await updateAchievement((modal as Achievement).id, data)
       : await createAchievement(data);
-    if (isOk(result)) { setModal(null); fetchItems(); }
+    if (result.isSuccess) { setModal(null); fetchItems(); }
     else alert("Lưu thất bại.");
   };
 

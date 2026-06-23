@@ -16,6 +16,9 @@ import {
   UserSquare,
   Trophy,
   Tag,
+  HelpCircle,
+  Star,
+  Medal,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -38,6 +41,9 @@ const navItems = [
   { icon: MapPin,          label: "Cơ sở",           href: "/co-so-admin",     group: "content" },
   { icon: GraduationCap,   label: "Khóa học",        href: "/khoa-hoc-admin",  group: "content" },
   { icon: UserSquare,      label: "HLV",             href: "/huan-luyen-vien", group: "content" },
+  { icon: Medal,           label: "Thành tích",      href: "/thanh-tich",      group: "content" },
+  { icon: Star,            label: "Cảm nhận",        href: "/cam-nhan",        group: "content" },
+  { icon: HelpCircle,      label: "FAQ",             href: "/cau-hoi-thuong-gap", group: "content" },
   { icon: Trophy,          label: "Học viên",        href: "/hoc-vien",        group: "content" },
   { icon: Users,           label: "Phân quyền",      href: "/phan-quyen",      group: "system" },
   { icon: Brain,           label: "Kiến thức AI",    href: "/kien-thuc",       group: "system" },

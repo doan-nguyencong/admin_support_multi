@@ -104,15 +104,13 @@ export function PermissionManagement() {
       ...(roleFilter ? { role: roleFilter } : {}),
       ...(statusFilter ? { status: statusFilter } : {}),
     });
-    const payload = (result as { data?: { items: User[]; totalCount: number }; items?: User[]; totalCount?: number });
-    if (payload.data) {
-      setUsers(payload.data.items ?? []);
-      setTotalCount(payload.data.totalCount ?? 0);
+    if (isOk(result)) {
+      setUsers(result.data.items ?? []);
+      setTotalCount(result.data.totalCount ?? 0);
     } else {
-      setUsers(payload.items ?? []);
-      setTotalCount(payload.totalCount ?? 0);
+      setUsers([]);
+      setTotalCount(0);
     }
-
   }, [currentPage, searchTerm, roleFilter, statusFilter]);
 
   useEffect(() => {
@@ -156,12 +154,12 @@ export function PermissionManagement() {
       if (!selectedUser) return;
 
       const result = await assignRole(selectedUser.id, { role: newRole });
-      if (result.id) {
+      if (isOk(result)) {
         alert(`Phân quyền thành công! ${selectedUser.fullName} bây giờ là ${newRole}.`);
         fetchUsers();
         setIsAssignModalOpen(false);
       } else {
-        alert( "Đổi vai trò thất bại");
+        alert(result.error.message || "Đổi vai trò thất bại");
       }
     },
     [selectedUser, fetchUsers],

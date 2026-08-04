@@ -95,7 +95,7 @@ export function PostEditor({ postId }: PostEditorProps) {
     }
     setSaving(true);
     const payload = { ...form, publishNow };
-    const result: Result<string | PostDetail> = isEdit
+    const result: Result<string | boolean> = isEdit
       ? await updatePost(postId!, { ...payload })
       : await createPost(payload);
 

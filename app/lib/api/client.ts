@@ -57,9 +57,8 @@ function buildUrl(
 async function handleResponse<T>(response: Response): Promise<Result<T>> {
   try {
     const data: ApiResponse<T> = await response.json();
-    console.log("API Response:", data);
-    if (data.isSuccess && data.data !== null) {
-      return ok(data.data);
+    if (data.isSuccess) {
+      return ok(data.data as T);
     }
 
     return err({
@@ -91,12 +90,13 @@ async function tryRefreshToken(): Promise<boolean> {
     try {
       if (typeof window === "undefined") return false;
       const refreshToken = localStorage.getItem("refreshToken");
-      if (!refreshToken) return false;
+      const accessToken = localStorage.getItem("accessToken");
+      if (!refreshToken || !accessToken) return false;
 
       const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken }),
+        body: JSON.stringify({ accessToken, refreshToken }),
       });
 
       if (!response.ok) return false;

@@ -66,5 +66,6 @@ export interface ExchangeTokenRequest {
  * Refresh token request
  */
 export interface RefreshTokenRequest {
+  accessToken: string;
   refreshToken: string;
 }

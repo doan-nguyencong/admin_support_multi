@@ -63,12 +63,12 @@ export async function createPost(data: CreatePostRequest): Promise<Result<string
   return apiClient.post<string>("/posts", data);
 }
 
-export async function updatePost(id: string, data: UpdatePostRequest): Promise<Result<PostDetail>> {
-  return apiClient.put<PostDetail>(`/posts/${id}`, data);
+export async function updatePost(id: string, data: UpdatePostRequest): Promise<Result<boolean>> {
+  return apiClient.put<boolean>(`/posts/${id}`, data);
 }
 
-export async function publishPost(id: string): Promise<Result<PostDetail>> {
-  return apiClient.post<PostDetail>(`/posts/${id}/publish`);
+export async function publishPost(id: string): Promise<Result<boolean>> {
+  return apiClient.post<boolean>(`/posts/${id}/publish`);
 }
 
 export async function deletePost(id: string): Promise<Result<void>> {

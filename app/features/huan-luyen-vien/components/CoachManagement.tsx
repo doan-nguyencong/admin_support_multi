@@ -3,10 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Text, Skeleton } from "@/app/components";
 import { getCoaches, createCoach, updateCoach, deleteCoach, type Coach, type CoachFormData } from "../api/coachApi";
-import { isOk } from "@/app/lib/api/result";
+import { isOk, type Result } from "@/app/lib/api/result";
 import { Plus, Edit2, Trash2, X } from "lucide-react";
 
-const TITLES = ["HeadCoach", "AssistantCoach", "GuestCoach"];
+const TITLES = ["HeadCoach", "AssistantCoach"];
+const TITLE_LABELS: Record<string, string> = {
+  HeadCoach: "HLV Trưởng",
+  AssistantCoach: "HLV Phụ trách",
+};
 
 const EMPTY: CoachFormData = {
   fullName: "", title: "AssistantCoach", bio: "", specialization: "",
@@ -58,7 +62,7 @@ function CoachModal({ coach, onClose, onSave }: {
               <label className="block text-xs font-medium text-gray-600 mb-1">Chức danh</label>
               <select className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
                 value={form.title} onChange={(e) => set("title", e.target.value)}>
-                {TITLES.map((t) => <option key={t}>{t}</option>)}
+                {TITLES.map((t) => <option key={t} value={t}>{TITLE_LABELS[t] ?? t}</option>)}
               </select>
             </div>
           </div>
@@ -134,7 +138,9 @@ export function CoachManagement() {
 
   const handleSave = async (data: CoachFormData) => {
     const isEdit = modal !== "new" && modal !== null;
-    const result = isEdit ? await updateCoach((modal as Coach).id, data) : await createCoach(data);
+    const result: Result<string | Coach> = isEdit
+      ? await updateCoach((modal as Coach).id, data)
+      : await createCoach(data);
     if (isOk(result)) { setModal(null); fetchCoaches(); }
     else alert("Lưu thất bại.");
   };
@@ -170,7 +176,7 @@ export function CoachManagement() {
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0 pr-1">
                     <p className="font-semibold text-sm text-gray-900">{c.fullName}</p>
-                    <p className="text-xs text-gray-400">{c.title} · {c.yearsOfExperience} năm KN</p>
+                    <p className="text-xs text-gray-400">{TITLE_LABELS[c.title] ?? c.title} · {c.yearsOfExperience} năm KN</p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <button onClick={() => setModal(c)} className="p-1.5 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-lg" title="Sửa"><Edit2 size={13} /></button>

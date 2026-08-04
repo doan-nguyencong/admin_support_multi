@@ -21,8 +21,8 @@ export async function getCoaches(): Promise<Result<Coach[]>> {
   return apiClient.get<Coach[]>("/coaches");
 }
 
-export async function createCoach(data: CoachFormData): Promise<Result<Coach>> {
-  return apiClient.post<Coach>("/coaches", data);
+export async function createCoach(data: CoachFormData): Promise<Result<string>> {
+  return apiClient.post<string>("/coaches", data);
 }
 
 export async function updateCoach(id: string, data: CoachFormData): Promise<Result<Coach>> {

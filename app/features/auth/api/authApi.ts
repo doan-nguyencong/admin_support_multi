@@ -70,8 +70,9 @@ export async function exchangeToken(
  * 
  * @example
  * ```ts
+ * const accessToken = localStorage.getItem("accessToken");
  * const refreshToken = localStorage.getItem("refreshToken");
- * const result = await refreshAccessToken({ refreshToken });
+ * const result = await refreshAccessToken({ accessToken, refreshToken });
  * 
  * if (isOk(result)) {
  *   localStorage.setItem("accessToken", result.data.accessToken);

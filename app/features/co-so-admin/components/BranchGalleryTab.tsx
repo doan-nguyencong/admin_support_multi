@@ -41,7 +41,7 @@ export function BranchGalleryTab({ branchId, gallery, onRefresh }: Props) {
     const res = await uploadMedia(file);
     if (isOk(res)) {
       setAddUrl(res.data.url);
-      setAddType(res.data.fileType?.startsWith("video") ? "Video" : "Image");
+      setAddType(file.type.startsWith("video") ? "Video" : "Image");
     } else {
       setError("Upload thất bại. Vui lòng dùng URL trực tiếp.");
     }

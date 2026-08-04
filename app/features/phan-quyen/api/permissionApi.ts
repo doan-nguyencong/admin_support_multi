@@ -2,8 +2,6 @@ import { apiClient } from "@/app/lib/api/client";
 import { isOk, type Result } from "@/app/lib/api/result";
 import { type User, type PaginatedResponse } from "@/app/types/user";
 import { type UserQueryParams, type AssignRoleRequest } from "../types/api";
-import { NEXT_PUBLIC_API_URL } from "@/app/lib/utils/env";
-import { getAccessToken } from "@/app/lib/utils/auth";
 
 /**
  * Lấy thông tin user hiện tại.
@@ -31,28 +29,16 @@ export async function getCurrentUser(): Promise<User | null> {
  */
 export async function getUsers(
   params: UserQueryParams
-): Promise<PaginatedResponse<User>>{
-  // Build query parameters dynamically - only include if values exist
-  const queryParams = new URLSearchParams();
-  
-  if (params.pageNumber) queryParams.append('pageNumber', params.pageNumber.toString());
-  if (params.pageSize) queryParams.append('pageSize', params.pageSize.toString());
-  if (params.searchTerm) queryParams.append('searchTerm', params.searchTerm);
-  if (params.role) queryParams.append('role', params.role);
-  if (params.status) queryParams.append('status', params.status);
-
-  const url = new URL(`${NEXT_PUBLIC_API_URL}/users`);
-  url.search = queryParams.toString();
-
-  const response = await fetch(url.toString(), {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${getAccessToken()}`
-    }
+): Promise<Result<PaginatedResponse<User>>> {
+  return apiClient.get<PaginatedResponse<User>>("/users", {
+    params: {
+      pageNumber: params.pageNumber,
+      pageSize: params.pageSize,
+      searchTerm: params.searchTerm,
+      role: params.role,
+      status: params.status,
+    },
   });
-
-  return response.json();
 }
 
 /**
@@ -69,17 +55,8 @@ export async function getUsers(
 export async function assignRole(
   userId: string,
   data: AssignRoleRequest
-): Promise<any> {
-  const response = await fetch(`${NEXT_PUBLIC_API_URL}/users/${userId}/assign-role`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${getAccessToken()}`
-    },
-    body: JSON.stringify(data)
-  });
-
-  return response.json();
+): Promise<Result<User>> {
+  return apiClient.post<User>(`/users/${userId}/assign-role`, data);
 }
 
 /**
@@ -94,15 +71,7 @@ export async function assignRole(
  * ```
  */
 export async function deleteUser(userId: string): Promise<Result<void>> {
-  const response = await fetch(`${NEXT_PUBLIC_API_URL}/users/${userId}`, {
-    method: "DELETE",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${getAccessToken()}`
-    }
-  });
-
-  return response.json();
+  return apiClient.delete<void>(`/users/${userId}`);
 }
 
 /**

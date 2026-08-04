@@ -139,8 +139,8 @@ export async function getAvailableCoaches(): Promise<Result<CoachOption[]>> {
 
 // ── Media upload ─────────────────────────────────────────────────────────────
 
-export async function uploadMedia(file: File): Promise<Result<{ url: string; fileType: string }>> {
+export async function uploadMedia(file: File): Promise<Result<{ url: string; thumbnailUrl: string | null; fileName: string; fileSize: number }>> {
   const form = new FormData();
   form.append("file", file);
-  return apiClient.post<{ url: string; fileType: string }>("/media/upload", form);
+  return apiClient.post<{ url: string; thumbnailUrl: string | null; fileName: string; fileSize: number }>("/media/upload", form);
 }

@@ -18,6 +18,9 @@ export interface EnrollmentListResponse {
   pageNumber: number;
   pageSize: number;
   totalCount: number;
+  totalPages: number;
+  hasPrevious: boolean;
+  hasNext: boolean;
 }
 
 export async function getEnrollments(params: { pageNumber?: number; pageSize?: number } = {}): Promise<Result<EnrollmentListResponse>> {

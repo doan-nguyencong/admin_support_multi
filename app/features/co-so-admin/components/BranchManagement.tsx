@@ -4,10 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Plus, Edit2, Trash2, MapPin, Clock, Users, Wallet, Search,
-  ChevronLeft, ChevronRight
+  ChevronLeft, ChevronRight, Eye, EyeOff
 } from "lucide-react";
 import { Button, Text, Skeleton, Alert, Spinner } from "@/app/components";
-import { getBranches, deleteBranch, type Branch } from "../api/branchAdminApi";
+import { getBranches, deleteBranch, updateBranch, type Branch, type BranchFormData } from "../api/branchAdminApi";
 import { isOk } from "@/app/lib/api/result";
 import { BranchFormModal } from "./BranchFormModal";
 
@@ -17,12 +17,16 @@ function BranchCard({
   branch,
   onEdit,
   onDelete,
+  onToggleActive,
   deleting,
+  toggling,
 }: {
   branch: Branch;
   onEdit: () => void;
   onDelete: () => void;
+  onToggleActive: () => void;
   deleting: boolean;
+  toggling: boolean;
 }) {
   return (
     <div
@@ -61,8 +65,16 @@ function BranchCard({
           )}
         </div>
 
-        {/* Edit/Delete */}
+        {/* Toggle/Edit/Delete */}
         <div className="absolute top-2 right-2 flex gap-1">
+          <button
+            onClick={onToggleActive}
+            disabled={toggling}
+            className="p-1.5 bg-white/90 text-gray-600 hover:text-primary rounded-lg shadow-sm disabled:opacity-50"
+            title={branch.isActive ? "Ẩn khỏi trang chủ" : "Hiển thị lên trang chủ"}
+          >
+            {toggling ? <Spinner size="sm" /> : branch.isActive ? <Eye size={13} /> : <EyeOff size={13} />}
+          </button>
           <button
             onClick={onEdit}
             className="p-1.5 bg-white/90 text-gray-600 hover:text-primary rounded-lg shadow-sm"
@@ -153,6 +165,8 @@ export function BranchManagement() {
   const [modal, setModal] = useState<Branch | "new" | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [toggleError, setToggleError] = useState<string | null>(null);
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
@@ -190,6 +204,24 @@ export function BranchManagement() {
       setDeleteError(result.error.message ?? "Xóa thất bại. Vui lòng thử lại.");
     }
     setDeletingId(null);
+  };
+
+  const handleToggleActive = async (b: Branch) => {
+    setTogglingId(b.id);
+    setToggleError(null);
+    const formData: BranchFormData = {
+      code: b.code, name: b.name, shortName: b.shortName, address: b.address,
+      area: b.area, thumbnail: b.thumbnail, latitude: b.latitude, longitude: b.longitude,
+      schedule: b.schedule, fee: b.fee, isFree: b.isFree, description: b.description,
+      isActive: !b.isActive,
+    };
+    const result = await updateBranch(b.id, formData);
+    if (isOk(result)) {
+      fetchBranches(pageNumber, search);
+    } else {
+      setToggleError(result.error.message ?? "Cập nhật trạng thái thất bại. Vui lòng thử lại.");
+    }
+    setTogglingId(null);
   };
 
   return (
@@ -238,6 +270,12 @@ export function BranchManagement() {
         </Alert>
       )}
 
+      {toggleError && (
+        <Alert variant="error" title="Không thể cập nhật trạng thái">
+          {toggleError}
+        </Alert>
+      )}
+
       {/* Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {loading
@@ -263,7 +301,9 @@ export function BranchManagement() {
               branch={b}
               onEdit={() => setModal(b)}
               onDelete={() => handleDelete(b)}
+              onToggleActive={() => handleToggleActive(b)}
               deleting={deletingId === b.id}
+              toggling={togglingId === b.id}
             />
           ))
         }

@@ -135,8 +135,8 @@ export function KnowledgeManagement() {
     if (!confirm("Seed dữ liệu mặc định vào Knowledge Base? Sẽ bỏ qua nếu đã có sẵn.")) return;
     setSeeding(true);
     const result = await seedKnowledgeBase();
-    if (isOk(result)) {
-      alert(`Đã seed ${result.data.seededCount} tài liệu.`);
+    if (result.isSuccess) {
+      alert(`Seed thành công. Hiện có ${result.data.length} tài liệu trong Knowledge Base.`);
       fetchDocs();
     } else {
       alert("Seed thất bại.");

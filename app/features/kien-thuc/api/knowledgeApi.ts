@@ -31,6 +31,6 @@ export async function deleteKnowledgeDoc(id: string): Promise<Result<void>> {
   return apiClient.delete<void>(`/knowledge-base/${id}`);
 }
 
-export async function seedKnowledgeBase(): Promise<Result<{ seededCount: number }>> {
-  return apiClient.post<{ seededCount: number }>("/knowledge-base/seed");
+export async function seedKnowledgeBase(): Promise<Result<KnowledgeDoc[]>> {
+  return apiClient.post<KnowledgeDoc[]>("/knowledge-base/seed");
 }

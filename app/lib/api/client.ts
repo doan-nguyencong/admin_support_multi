@@ -24,7 +24,7 @@ interface RequestOptions extends RequestInit {
 function buildUrl(
   endpoint: string,
   params?: Record<string, string | number | boolean | undefined>,
-  pathParams?: Record<string, string>
+  pathParams?: Record<string, string>,
 ): string {
   let url = endpoint;
 
@@ -39,7 +39,7 @@ function buildUrl(
       .filter(([, value]) => value !== undefined)
       .map(
         ([key, value]) =>
-          `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`
+          `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`,
       )
       .join("&");
 
@@ -50,7 +50,6 @@ function buildUrl(
 
   return `${API_BASE_URL}${url}`;
 }
-
 
 /**
  * Handle API response và convert sang Result<T>
@@ -145,7 +144,7 @@ class ApiClient {
     method: string,
     endpoint: string,
     body?: unknown,
-    options?: RequestOptions
+    options?: RequestOptions,
   ): Promise<Result<T>> {
     const makeRequest = async (): Promise<Response> => {
       const url = buildUrl(endpoint, options?.params, options?.pathParams);
@@ -210,7 +209,7 @@ class ApiClient {
   async post<T>(
     endpoint: string,
     body?: unknown,
-    options?: RequestOptions
+    options?: RequestOptions,
   ): Promise<Result<T>> {
     return this.request<T>("POST", endpoint, body, options);
   }
@@ -218,7 +217,7 @@ class ApiClient {
   async put<T>(
     endpoint: string,
     body?: unknown,
-    options?: RequestOptions
+    options?: RequestOptions,
   ): Promise<Result<T>> {
     return this.request<T>("PUT", endpoint, body, options);
   }
@@ -226,12 +225,15 @@ class ApiClient {
   async patch<T>(
     endpoint: string,
     body?: unknown,
-    options?: RequestOptions
+    options?: RequestOptions,
   ): Promise<Result<T>> {
     return this.request<T>("PATCH", endpoint, body, options);
   }
 
-  async delete<T>(endpoint: string, options?: RequestOptions): Promise<Result<T>> {
+  async delete<T>(
+    endpoint: string,
+    options?: RequestOptions,
+  ): Promise<Result<T>> {
     return this.request<T>("DELETE", endpoint, undefined, options);
   }
 }

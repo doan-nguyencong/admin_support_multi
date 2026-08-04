@@ -9,6 +9,7 @@ import {
 } from "../api/postsApi";
 import { isOk, type Result } from "@/app/lib/api/result";
 import { ArrowLeft, ImagePlus, X } from "lucide-react";
+import { RichTextEditor } from "./RichTextEditor";
 
 interface PostEditorProps {
   postId?: string; // undefined = create mode
@@ -67,9 +68,16 @@ export function PostEditor({ postId }: PostEditorProps) {
         imageUrls: [...f.imageUrls, result.data.url],
       }));
     } else {
-      alert("Upload ảnh thất bại");
+      alert(`Upload ảnh thất bại: ${result.error.message}`);
     }
     setUploading(false);
+  };
+
+  const handleContentImageUpload = async (file: File): Promise<string | null> => {
+    const result = await uploadImage(file);
+    if (isOk(result)) return result.data.url;
+    alert(`Upload ảnh thất bại: ${result.error.message}`);
+    return null;
   };
 
   const handleAddTag = () => {
@@ -135,14 +143,11 @@ export function PostEditor({ postId }: PostEditorProps) {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nội dung *</label>
-            <textarea
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary resize-none"
-              rows={20}
-              placeholder="Nhập nội dung bài viết (Markdown hoặc HTML)..."
+            <RichTextEditor
               value={form.content}
-              onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
+              onChange={(html) => setForm((f) => ({ ...f, content: html }))}
+              onUploadImage={handleContentImageUpload}
             />
-            <p className="text-xs text-gray-400 mt-1">{form.content.length} ký tự</p>
           </div>
         </div>
 

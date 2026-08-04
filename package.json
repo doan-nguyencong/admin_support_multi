@@ -9,6 +9,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@tiptap/extension-color": "3.29.1",
+    "@tiptap/extension-drag-handle": "3.29.1",
+    "@tiptap/extension-drag-handle-react": "3.29.1",
+    "@tiptap/extension-placeholder": "3.29.1",
+    "@tiptap/extension-text-align": "3.29.1",
+    "@tiptap/extension-text-style": "3.29.1",
+    "@tiptap/pm": "3.29.1",
+    "@tiptap/react": "3.29.1",
+    "@tiptap/starter-kit": "3.29.1",
+    "tiptap-extension-resize-image": "^1.4.4",
     "clsx": "^2.1.1",
     "firebase": "^12.11.0",
     "lucide-react": "^1.7.0",
@@ -20,6 +30,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
